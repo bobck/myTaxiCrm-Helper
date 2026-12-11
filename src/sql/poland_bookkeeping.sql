@@ -61,7 +61,6 @@ WITH
           ) AS x ON TRUE
         WHERE
           s.is_deleted = FALSE
-          AND s.is_latest_version = TRUE
       ) AS ss ON (
         ss.driver_id = dwi.driver_id
       )
@@ -104,7 +103,6 @@ WITH
       ) AS x ON TRUE
     WHERE
       s2.is_deleted = FALSE
-      AND s2.is_latest_version = TRUE
   ),
   cars_contracts_starts AS (
     SELECT
