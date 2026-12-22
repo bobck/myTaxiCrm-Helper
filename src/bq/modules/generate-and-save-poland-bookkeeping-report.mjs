@@ -191,7 +191,7 @@ const modelPrices = [
       { modelId: '772116f2-ff35-4b7f-9b98-40fe18264896', price: 400 },
       { modelId: '4ca92c4c-3d99-4c1f-b653-52444813a3dd', price: 450 },
       { modelId: '89707902-7b4c-4c6c-8067-0ae7cd548d7f', price: 450 },
-      { modelId: '3f0672d0-cbc7-481f-a94d-e473730cda59', price: 400 },
+      { modelId: '3f0672d0-cbc7-481f-a94d-e473730cda59', price: 325 },
       { modelId: '0e1a5449-3f84-40e9-975a-3b3a86550f79', price: 450 },
       { modelId: '3114d264-299e-4863-a3d0-aa03e09d4452', price: 450 },
     ],
