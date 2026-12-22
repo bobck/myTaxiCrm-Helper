@@ -420,4 +420,7 @@ if (process.env.ENV == 'TEST') {
   await generateAndSavePolandBookkeepingReport({
     autoParkId: '444afd80-52d5-4c87-b02a-c43db8982bef',
   });
+  await generateAndSavePolandBookkeepingReport({
+    autoParkId: '3b64077a-ca46-487b-ac96-cbb001bd01bc',
+  });
 }
