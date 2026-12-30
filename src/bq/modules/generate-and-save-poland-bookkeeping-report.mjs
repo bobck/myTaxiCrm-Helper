@@ -279,7 +279,7 @@ export async function generateAndSavePolandBookkeepingReport({ autoParkId }) {
   const pastWeek = DateTime.now().setZone('Europe/Warsaw').minus({ days: 2 });
   const periodFrom = pastWeek.startOf('week').toFormat('yyyy-MM-dd');
   const periodTo = pastWeek.endOf('week').toFormat('yyyy-MM-dd');
-  const year = pastWeek.year;
+  const year = pastWeek.weekYear;
   const week = pastWeek.weekNumber;
 
   console.log({
@@ -403,24 +403,13 @@ export async function generateAndSavePolandBookkeepingReport({ autoParkId }) {
   }
 }
 
+export async function generateAndSavePolandBookkeepingReportForAllAutoParks() {
+  for (const { autoParkId } of modelPrices) {
+    await generateAndSavePolandBookkeepingReport({ autoParkId });
+  }
+}
+
 if (process.env.ENV == 'TEST') {
   // await createOrResetTableByName({ bqTableId, schema: polandBookkeepingReportTableSchema })
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: 'de4bf8ba-30c2-452c-a688-104063052961',
-  });
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: 'be6ab23a-d6ba-4add-b0f7-cfb8abd0586b',
-  });
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: '58ea1e9e-ebdd-4c4d-870c-6ef06e868c60',
-  });
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: '21b543d1-a14a-43c6-a719-5becbd25a4e3',
-  });
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: '444afd80-52d5-4c87-b02a-c43db8982bef',
-  });
-  await generateAndSavePolandBookkeepingReport({
-    autoParkId: '3b64077a-ca46-487b-ac96-cbb001bd01bc',
-  });
+  await generateAndSavePolandBookkeepingReportForAllAutoParks();
 }
